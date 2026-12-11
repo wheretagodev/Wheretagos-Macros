@@ -4,7 +4,7 @@
 step list or a node graph, and let it run by itself. The core handles mouse and keyboard; everything else is an
 optional pack, so the app is only as heavy as the features you turn on.
 
-[![Watch the 1-minute video](reports/showcase.jpg)](reports/showcase.mp4)
+https://github.com/user-attachments/assets/c8544ecb-f858-4ea9-b142-baa0ddf25a6c
 
 ![Wheretago's Macros](reports/v3.3.jpg)
 
