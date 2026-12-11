@@ -422,22 +422,36 @@ class Api:
             return f"It {', '.join(reads)} and {', '.join(sends)}: it could send your data somewhere."
         return None
 
+    def import_file(self, path):
+        """Add a .wmacro to the library as a new macro (with "risk" set when it needs a warning), or None."""
+        m = _read(Path(path), None)
+        if not (isinstance(m, dict) and isinstance(m.get("steps"), list)):
+            return None
+        m.update(id=uuid.uuid4().hex[:10], hotkey=None, created=time.time())
+        m.setdefault("name", Path(path).stem)
+        risk = self.import_risk(m)
+        if risk:
+            m.pop("triggers", None)   # a risky macro never starts on its own
+        saved = self.save_macro(m)
+        return {**saved, "risk": risk} if risk else saved
+
     def import_macros(self):
         import webview
         res = self._window.create_file_dialog(webview.OPEN_DIALOG, allow_multiple=True,
                                               file_types=("Wheretago macro (*.wmacro;*.json)",))
         last = None
         for path in res or []:
-            m = _read(Path(path), None)
-            if isinstance(m, dict) and isinstance(m.get("steps"), list):
-                m.update(id=uuid.uuid4().hex[:10], hotkey=None, created=time.time())
-                m.setdefault("name", Path(path).stem)
-                m.pop("triggers", None) if self.import_risk(m) else None   # a risky macro never starts on its own
-                last = self.save_macro(m)
-                risk = self.import_risk(m)
-                if risk:
-                    last = {**last, "risk": risk}
+            last = self.import_file(path) or last
         return last
+
+    def take_opened(self):
+        """.wmacro files double-clicked in Explorer (queued by main(), also while this window was open)."""
+        try:
+            paths = OPEN_Q.read_text(encoding="utf-8").splitlines()
+            OPEN_Q.unlink()
+        except OSError:
+            return []
+        return [m for m in (self.import_file(p) for p in paths if p.strip()) if m]
 
     def check_hotkey(self, combo, mid):
         """Returns who already owns this hotkey (or None)."""
@@ -1058,6 +1072,9 @@ def cli_install(dlc_id):
         sys.stdout and sys.stdout.flush()
 
 
+OPEN_Q = DATA / "open_queue.txt"
+
+
 def find_macro(name):
     """A saved macro by id, exact name, or the only name containing `name` (case ignored)."""
     ms = [m for m in (_read(p, None) for p in MACROS.glob("*.json")) if m]
@@ -1142,6 +1159,11 @@ def main():
         raise SystemExit(cli_play(sys.argv[2:]))
     if len(sys.argv) > 1 and sys.argv[1] == "--background":
         return run_background(sys.argv[2] if len(sys.argv) > 2 else None)
+    opened = [a for a in sys.argv[1:] if a.lower().endswith(".wmacro")]
+    if opened:   # double-clicked in Explorer: the open window (or the one starting now) imports them
+        DATA.mkdir(parents=True, exist_ok=True)
+        with open(OPEN_Q, "a", encoding="utf-8") as f:
+            f.write("".join(p + "\n" for p in opened))
     stop_background()
     if not single_instance():
         return

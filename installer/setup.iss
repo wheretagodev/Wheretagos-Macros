@@ -33,6 +33,7 @@ DisableDirPage=auto
 UsePreviousAppDir=yes
 UsePreviousTasks=yes
 PrivilegesRequired=lowest
+ChangesAssociations=yes
 OutputDir=..\releases
 OutputBaseFilename=WheretagoMacros-Setup-{#AppVersion}
 SetupIconFile=..\assets\icon.ico
@@ -62,6 +63,13 @@ Source: "redist\MicrosoftEdgeWebview2Setup.exe"; DestDir: "{tmp}"; Flags: delete
 [Icons]
 Name: "{autoprograms}\{#AppName}"; Filename: "{app}\{#AppExe}"
 Name: "{autodesktop}\{#AppName}"; Filename: "{app}\{#AppExe}"; Tasks: desktopicon
+
+[Registry]
+; .wmacro files get the app's icon and open (import) in the app on double-click
+Root: HKCU; Subkey: "Software\Classes\.wmacro"; ValueType: string; ValueData: "WheretagoMacros.wmacro"; Flags: uninsdeletevalue
+Root: HKCU; Subkey: "Software\Classes\WheretagoMacros.wmacro"; ValueType: string; ValueData: "Wheretago macro"; Flags: uninsdeletekey
+Root: HKCU; Subkey: "Software\Classes\WheretagoMacros.wmacro\DefaultIcon"; ValueType: string; ValueData: "{app}\{#AppExe},0"
+Root: HKCU; Subkey: "Software\Classes\WheretagoMacros.wmacro\shell\open\command"; ValueType: string; ValueData: """{app}\{#AppExe}"" ""%1"""
 
 [Run]
 Filename: "{tmp}\MicrosoftEdgeWebview2Setup.exe"; Parameters: "/silent /install"; StatusMsg: "Installing Microsoft WebView2 (the engine the app draws with)..."; Check: NeedsWebView2; Flags: waituntilterminated

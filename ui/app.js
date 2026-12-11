@@ -1109,6 +1109,15 @@ window.onHub = ({ kind, data }) => {
 function loadTypes(list) { S.typeList = list; S.types = Object.fromEntries(list.map(t => [t.id, t])); }
 
 /* ---------------- wiring ---------------- */
+async function imported(m) {
+  if (!m) return;
+  if (m.risk && !await modal("Check this macro", h("p", { style: "color:var(--dim);margin:6px 0 16px" },
+      `"${m.name}": ${m.risk} Keep it only if you trust who sent it. Its triggers were removed.`),
+      [["Delete it", "", false], ["Keep it", "danger", true]])) {
+    S.macros = await api.delete_macro(m.id); renderList(); toast(`Deleted "${m.name}"`); return;
+  }
+  S.macros = await api.list_macros(); await openMacro(m.id); toast(`Imported "${m.name}"`);
+}
 function wire() {
   document.querySelectorAll("[data-ic]").forEach(el => el.prepend(ic(el.dataset.ic)));
   $("#min").onclick = () => api.win_minimize();
@@ -1121,16 +1130,10 @@ function wire() {
     document.body.append(h("div", { class: "rz rz-" + d, onmousedown: e => { if (e.button === 0) { e.preventDefault(); api.win_resize(d); } } }));
   $("#full").onclick = full;
   $("#newMacro").onclick = newMacro;
-  $("#importMacro").onclick = async () => {
-    const m = await api.import_macros();
-    if (!m) return;
-    if (m.risk && !await modal("Check this macro", h("p", { style: "color:var(--dim);margin:6px 0 16px" },
-        `"${m.name}": ${m.risk} Keep it only if you trust who sent it. Its triggers were removed.`),
-        [["Delete it", "", false], ["Keep it", "danger", true]])) {
-      S.macros = await api.delete_macro(m.id); renderList(); toast(`Deleted "${m.name}"`); return;
-    }
-    S.macros = await api.list_macros(); await openMacro(m.id); toast(`Imported "${m.name}"`);
-  };
+  $("#importMacro").onclick = async () => imported(await api.import_macros());
+  const takeOpened = async () => { for (const m of await api.take_opened()) await imported(m); };   // double-clicked .wmacro files
+  window.addEventListener("focus", takeOpened);
+  takeOpened();
   $("#search").oninput = renderList;
   $("#hkBtn").onclick = e => { e.stopPropagation(); togglePop(e.currentTarget, $("#hkPop"), renderHotkeyPop); };
   $("#pbBtn").onclick = e => { e.stopPropagation(); togglePop(e.currentTarget, $("#pbPop"), renderPlaybackPop); };
