@@ -4,7 +4,7 @@ Newest first. Each version has a screenshot in `reports/`.
 
 ---
 
-## Unreleased: spreadsheet rows, focus guard, snapshot, CLI play, turned images
+## v3.4: spreadsheet rows, focus guard, snapshot, CLI play, turned images
 
 - **For each spreadsheet row** (Flow): runs steps (or its Loop wire) once per row of a .csv or .xlsx. Each column becomes a variable (`First name` -> `{First_name}`), plus `{row}`. Reads .xlsx without Excel or extra libraries. Pair it with AI fill form to fill one form per row.
 - **Snapshot screen** (Vision): one screen grab shared by the color, image and text checks after it, for a set time. 50 pixel reads took 0.1 ms instead of ~350 ms.
@@ -23,7 +23,7 @@ Newest first. Each version has a screenshot in `reports/`.
 - AI fill form refuses to type anything that looks like a card or IBAN number, and can no longer leave Ctrl held down.
 - Find image with turns/resizes checks a shrunk screen first: about 40% faster.
 
-## Unreleased: AI fill form, info banks, move to text cursor
+## v3.4: AI fill form, info banks, move to text cursor
 
 - **New Web & AI step: AI fill form.** It screenshots the window in front (plus the text read from it, if the Text Reader pack is on), asks the AI what to click, type and pick, does it, scrolls, and looks again until every question is answered. It stops before Submit unless you set "At the end" to submit. Personal details come only from an info bank; it never types passwords, card or ID numbers.
 - **Info banks:** folders of .txt / .md files in `data/infobank/<name>` that the AI may use as facts about you. Ask AI and AI fill form take a bank name; the new *Info bank* value block outputs a bank's text for any other block.
@@ -32,7 +32,7 @@ Newest first. Each version has a screenshot in `reports/`.
 
 ---
 
-## Unreleased: exact timing in loops, Find color, Cookie Clicker example
+## v3.4: exact timing in loops, Find color, Cookie Clicker example
 
 ![Cookie Clicker bot](reports/cookie-bot.jpg)
 
