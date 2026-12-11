@@ -1,0 +1,7 @@
+{
+  "id": "triggers",
+  "name": "Triggers Pack",
+  "version": "1.1.0",
+  "description": "Start macros by themselves: at a time of day, every N minutes, when a window appears, after you've been idle, from a web signal (a link your phone, a script or another app opens), or when a feed or calendar gets a new item (RSS, iCal, e.g. Google Classroom due dates).",
+  "icon": "⏲"
+}

@@ -1,0 +1,7 @@
+{
+  "id": "gaming",
+  "name": "Gaming Pack",
+  "version": "1.0.0",
+  "description": "Auto-clicker, key spam, hold-key and combos. Uses hardware scan codes so DirectInput games register them.",
+  "icon": "⚔"
+}

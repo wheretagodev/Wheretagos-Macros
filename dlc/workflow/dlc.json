@@ -1,0 +1,7 @@
+{
+  "id": "workflow",
+  "name": "Workflow Pack",
+  "version": "1.2.0",
+  "description": "Loops and jumps, run another macro, launch apps and links, focus or wait for windows, clipboard, random waits.",
+  "icon": "workflow"
+}

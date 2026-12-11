@@ -1,0 +1,215 @@
+{
+  "id": "cookiebot01",
+  "name": "Cookie Clicker bot",
+  "group": "Examples",
+  "steps": [
+    {
+      "type": "w_focus",
+      "title": "Cookie Clicker",
+      "timeout": 5000,
+      "on_fail": "stop",
+      "delay": 0,
+      "note": "Bring the game to the front"
+    },
+    {
+      "type": "w_label",
+      "label": "cycle",
+      "delay": 0
+    },
+    {
+      "type": "g_autoclick",
+      "button": "left",
+      "cps": 20,
+      "where": "point",
+      "x": 198,
+      "y": 451,
+      "count": 0,
+      "seconds": 3,
+      "jitter": 10,
+      "win": {
+        "title": "Cookie Clicker",
+        "exe": "chrome.exe",
+        "wx": 0,
+        "wy": 0
+      },
+      "delay": 0,
+      "note": "Click the big cookie for 3 s"
+    },
+    {
+      "type": "v_find_color",
+      "color": "#c8b868",
+      "tolerance": 16,
+      "min_px": 80,
+      "then": "click",
+      "timeout": 0,
+      "ax1": 380,
+      "ay1": 31,
+      "ax2": 950,
+      "ay2": 1000,
+      "effort": "normal",
+      "on_fail": "continue",
+      "delay": 0,
+      "note": "Golden cookie? (middle)"
+    },
+    {
+      "type": "v_find_color",
+      "color": "#c8b868",
+      "tolerance": 16,
+      "min_px": 80,
+      "then": "click",
+      "timeout": 0,
+      "ax1": 8,
+      "ay1": 31,
+      "ax2": 380,
+      "ay2": 250,
+      "effort": "normal",
+      "on_fail": "continue",
+      "delay": 0,
+      "note": "Golden cookie? (top left)"
+    },
+    {
+      "type": "v_find_color",
+      "color": "#c8b868",
+      "tolerance": 16,
+      "min_px": 80,
+      "then": "click",
+      "timeout": 0,
+      "ax1": 8,
+      "ay1": 640,
+      "ax2": 380,
+      "ay2": 1000,
+      "effort": "normal",
+      "on_fail": "continue",
+      "delay": 0,
+      "note": "Golden cookie? (bottom left)"
+    },
+    {
+      "type": "repeat",
+      "start": 3,
+      "end": 6,
+      "times": 7,
+      "delay": 0,
+      "note": "24 s of clicking, a golden-cookie look every 3 s"
+    },
+    {
+      "type": "click",
+      "x": 987,
+      "y": 469,
+      "button": "left",
+      "count": 2,
+      "win": {
+        "title": "Cookie Clicker",
+        "exe": "chrome.exe",
+        "wx": 0,
+        "wy": 0
+      },
+      "delay": 150,
+      "note": "Buy the cheapest upgrades"
+    },
+    {
+      "type": "click",
+      "x": 1107,
+      "y": 899,
+      "button": "left",
+      "count": 3,
+      "win": {
+        "title": "Cookie Clicker",
+        "exe": "chrome.exe",
+        "wx": 0,
+        "wy": 0
+      },
+      "delay": 150,
+      "note": "Buy up to 3: Bank"
+    },
+    {
+      "type": "click",
+      "x": 1107,
+      "y": 835,
+      "button": "left",
+      "count": 3,
+      "win": {
+        "title": "Cookie Clicker",
+        "exe": "chrome.exe",
+        "wx": 0,
+        "wy": 0
+      },
+      "delay": 150,
+      "note": "Buy up to 3: Factory"
+    },
+    {
+      "type": "click",
+      "x": 1107,
+      "y": 771,
+      "button": "left",
+      "count": 3,
+      "win": {
+        "title": "Cookie Clicker",
+        "exe": "chrome.exe",
+        "wx": 0,
+        "wy": 0
+      },
+      "delay": 150,
+      "note": "Buy up to 3: Mine"
+    },
+    {
+      "type": "click",
+      "x": 1107,
+      "y": 707,
+      "button": "left",
+      "count": 3,
+      "win": {
+        "title": "Cookie Clicker",
+        "exe": "chrome.exe",
+        "wx": 0,
+        "wy": 0
+      },
+      "delay": 150,
+      "note": "Buy up to 3: Farm"
+    },
+    {
+      "type": "click",
+      "x": 1107,
+      "y": 643,
+      "button": "left",
+      "count": 3,
+      "win": {
+        "title": "Cookie Clicker",
+        "exe": "chrome.exe",
+        "wx": 0,
+        "wy": 0
+      },
+      "delay": 150,
+      "note": "Buy up to 3: Grandma"
+    },
+    {
+      "type": "click",
+      "x": 1107,
+      "y": 579,
+      "button": "left",
+      "count": 3,
+      "win": {
+        "title": "Cookie Clicker",
+        "exe": "chrome.exe",
+        "wx": 0,
+        "wy": 0
+      },
+      "delay": 150,
+      "note": "Buy up to 3: Cursor"
+    },
+    {
+      "type": "w_goto",
+      "label": "cycle",
+      "times": 0,
+      "delay": 100,
+      "note": "Forever (Esc stops)"
+    }
+  ],
+  "speed": 1.0,
+  "loops": 1,
+  "hotkey": null,
+  "mode": "toggle",
+  "anchor": true,
+  "start_delay": 0,
+  "created": 1796845314.822352,
+  "updated": 1796845314.822352
+}

@@ -1,0 +1,16 @@
+{
+  "id": "web",
+  "name": "Web & AI Pack",
+  "version": "1.0.0",
+  "description": "Phone notifications (Pushover), Discord and Telegram messages, Ask AI (ChatGPT or Claude) and plain web requests. Keys stay on this PC, never inside macros.",
+  "icon": "web",
+  "keys": [
+    {"key": "pushover_token", "label": "Pushover app token"},
+    {"key": "pushover_user", "label": "Pushover user key"},
+    {"key": "discord_webhook", "label": "Discord webhook URL"},
+    {"key": "telegram_token", "label": "Telegram bot token"},
+    {"key": "telegram_chat", "label": "Telegram chat ID"},
+    {"key": "openai", "label": "OpenAI (ChatGPT) API key"},
+    {"key": "anthropic", "label": "Anthropic (Claude) API key"}
+  ]
+}

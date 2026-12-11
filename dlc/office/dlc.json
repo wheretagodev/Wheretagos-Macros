@@ -1,0 +1,10 @@
+{
+  "id": "office",
+  "name": "Office Pack (Excel)",
+  "version": "1.0.0",
+  "description": "Work with Excel directly: read and write cells, find the next empty row, run an Excel macro, open and save workbooks. Uses the Excel on this PC (works with the workbook you have open).",
+  "icon": "table",
+  "requires": {
+    "comtypes": "comtypes"
+  }
+}

@@ -1,0 +1,4 @@
+pywebview>=6.2
+pynput>=1.8
+# dev only (progress screenshots)
+pillow

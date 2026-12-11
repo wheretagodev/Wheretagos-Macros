@@ -1,0 +1,8 @@
+{
+  "id": "ocr",
+  "name": "Text Reader (OCR)",
+  "version": "1.0.0",
+  "description": "Read text on screen with Tesseract: find text and snipe the cursor to it, wait for text, branch on it, or read it into a variable.",
+  "icon": "textsearch",
+  "requires": {}
+}

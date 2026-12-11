@@ -1,0 +1,8 @@
+{
+  "id": "python",
+  "name": "Python Code Pack",
+  "version": "1.0.0",
+  "description": "A Python block: write your own code with inputs a, b, c and an output, e.g. to call any web API. Code from other people's macros only runs after you read it and click Trust.",
+  "icon": "code",
+  "warn": "Python code can do anything your PC account can do: read and delete files, send data anywhere, install programs. Only run code you wrote or fully understand. Code that comes inside someone else's macro stays blocked until you read it and click Trust."
+}

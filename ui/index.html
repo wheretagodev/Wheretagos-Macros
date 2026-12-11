@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<title>Wheretago's Macros</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app">
+  <header class="titlebar pywebview-drag-region">
+    <div class="brand pywebview-drag-region"><span class="mark" aria-hidden="true"></span><span>Wheretago's Macros</span></div>
+    <div class="status pywebview-drag-region" id="status"><i></i><span>Ready</span></div>
+    <div class="winbtns">
+      <button id="help" title="Shortcuts & tips" data-ic="help"></button>
+      <button id="pin" title="Keep on top" data-ic="pin"></button>
+      <button id="full" title="Fullscreen (F11)" data-ic="maximize"></button>
+      <button id="min" title="Minimize" data-ic="minus"></button>
+      <button id="close" class="x" title="Close" data-ic="x"></button>
+    </div>
+  </header>
+
+  <aside class="side">
+    <div class="side-head">
+      <span>Macros</span>
+      <div>
+        <button class="icon" id="importMacro" title="Import .wmacro" data-ic="download"></button>
+        <button class="icon" id="newMacro" title="New macro (Ctrl+N)" data-ic="plus"></button>
+      </div>
+    </div>
+    <label class="search"><span data-ic="search"></span><input id="search" placeholder="Search" spellcheck="false"></label>
+    <div class="list" id="macroList"></div>
+    <div class="side-foot">
+      <button class="foot-btn" id="openDlc"><span data-ic="puzzle"></span>DLC packs<b id="dlcCount">0</b></button>
+      <button class="foot-btn" id="openSettings"><span data-ic="sliders"></span>Settings</button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <section class="head">
+      <div class="head-row">
+        <div class="title-col">
+          <input id="macroName" class="name" spellcheck="false" placeholder="Untitled macro">
+          <div class="meta" id="macroMeta"></div>
+        </div>
+        <div class="transport">
+          <div class="split pop-wrap">
+            <button class="t-btn rec" id="btnRec"><i class="dot"></i><span>Record</span><kbd data-hk="record">F9</kbd></button>
+            <button class="t-btn rec-cfg" id="recCfg" title="What to record" data-ic="sliders"></button>
+            <div class="pop right" id="recPop" hidden></div>
+          </div>
+          <button class="t-btn play" id="btnPlay"><i class="tri"></i><span>Play</span><kbd data-hk="play">F10</kbd></button>
+        </div>
+      </div>
+      <div class="chips">
+        <div class="pop-wrap">
+          <button class="chip-btn" id="hkBtn"><span data-ic="keyboard"></span><span class="lbl"></span><span data-ic="chev" class="chev"></span></button>
+          <div class="pop" id="hkPop" hidden></div>
+        </div>
+        <div class="pop-wrap">
+          <button class="chip-btn" id="pbBtn"><span data-ic="gauge"></span><span class="lbl"></span><span data-ic="chev" class="chev"></span></button>
+          <div class="pop" id="pbPop" hidden></div>
+        </div>
+        <div class="seg view-seg" id="viewSeg">
+          <button data-view="list" title="Simple: steps top to bottom, like the classic editor"><span data-ic="list"></span>Simple</button><button data-view="nodes" title="Node tree: blocks joined by wires, for branches and loops"><span data-ic="workflow"></span>Node tree</button>
+        </div>
+        <div class="pop-wrap" id="trigWrap" hidden>
+          <button class="chip-btn" id="trigBtn"><span data-ic="alarm"></span><span class="lbl">Triggers</span><span data-ic="chev" class="chev"></span></button>
+          <div class="pop wide right" id="trigPop" hidden></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="steps-wrap">
+      <div class="inner-bar" id="innerBar" hidden></div>
+      <div class="steps-head">
+        <span>#</span><span>Action</span><span>Details</span><span class="r">Wait before</span><span></span>
+      </div>
+      <div class="steps" id="steps"></div>
+      <div class="graph" id="graph" hidden></div>
+      <div class="selbar" id="selBar" hidden></div>
+      <div class="empty" id="empty">
+        <div class="keycap" id="emptyKey">F9</div>
+        <h2>Record your first macro</h2>
+        <p id="emptyText"></p>
+        <div class="tpls" id="tpls"></div>
+      </div>
+    </section>
+
+    <section class="console" id="console" hidden></section>
+
+    <section class="add" id="addBar">
+      <div class="pop-wrap">
+        <button class="add-btn" id="addBtn"><span data-ic="plus"></span>Add step</button>
+        <div class="menu" id="addMenu" hidden></div>
+      </div>
+      <button class="add-btn" id="tidyBtn" title="Lay the blocks out along their wires (T)" hidden><span data-ic="sparkle"></span>Tidy up</button>
+      <span class="hint-k">Click a step to edit · right-click for more · Ctrl+Z undo</span>
+      <button class="add-btn con-btn" id="consoleBtn" title="Console: steps, errors, triggers and live variables, with Pause / Step. Off = no cost"><span data-ic="code"></span>Console</button>
+    </section>
+  </main>
+</div>
+
+<div class="ctx" id="ctx" hidden></div>
+<div class="drawer" id="drawer" hidden>
+  <div class="drawer-card">
+    <div class="drawer-head"><h3 id="drawerTitle"></h3><button class="icon" id="drawerClose" data-ic="x"></button></div>
+    <div id="drawerBody"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+<script src="icons.js"></script>
+<script src="nodes.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

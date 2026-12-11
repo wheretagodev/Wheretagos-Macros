@@ -1,0 +1,7 @@
+{
+  "id": "media",
+  "name": "Media Pack",
+  "version": "1.0.0",
+  "description": "Play / pause, next and previous track, volume up / down / mute and set the volume. Works with Spotify, YouTube in the browser and anything that listens to media keys.",
+  "icon": "music"
+}
